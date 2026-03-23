@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Đồng hồ bấm giờ</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f6ff;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:500px;
+    margin:50px auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+}
+
+.logo{
+    width:70px;
+}
+
+#school{
+    color:black;
+}
+
+#time{
+    font-size:45px;
+    color:red;
+    border:3px solid black;
+    width:220px;
+    margin:20px auto;
+    padding:10px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.start{background:#2ecc71;color:white;}
+.pause{background:#f39c12;color:white;}
+.reset{background:#e74c3c;color:white;}
+.color{background:#3498db;color:white;}
+
+button:hover{
+    opacity:0.8;
+}
+
+#preview{
+    margin-top:20px;
+    max-width:200px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img src="LogoUTC.jpg" class="logo">
+
+<div>
+<h2 id="school">PHÂN HIỆU TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI</h2>
+<h3>BỘ MÔN ĐIỆN - ĐIỆN TỬ</h3>
+</div>
+
+</div>
+
+<p>
+HỌ TÊN: NGUYỄN THÀNH NGUYÊN <br>
+LỚP: CQ.63.KS.DT&THCN <br>
+MSSV: 6351020043
+</p>
+
+<h2>ĐỒNG HỒ BẤM GIỜ</h2>
+
+<div id="time">00:00:00</div>
+
+<button class="start" onclick="start()">Bắt đầu</button>
+<button class="pause" onclick="pause()">Dừng / Tiếp tục</button>
+<button class="reset" onclick="reset()">Reset</button>
+<button class="color" onclick="changeColor()">Đổi màu tên trường</button>
+
+<h3>Kết quả đã lưu</h3>
+<ul id="list"></ul>
+
+<h3>Thêm ảnh</h3>
+
+<input type="file" onchange="loadImage(event)">
+
+<br><br>
+
+<img id="preview">
+
+</div>
+
+<script>
+
+let h=0,m=0,s=0;
+let running=false;
+let timer;
+
+function start(){
+
+    if(!running){
+        running=true;
+        timer=setInterval(run,1000);
+    }
+
+}
+
+function pause(){
+
+    if(running){
+
+        clearInterval(timer);
+        running=false;
+
+        let time=document.getElementById("time").innerHTML;
+
+        let li=document.createElement("li");
+        li.innerText=time;
+
+        document.getElementById("list").appendChild(li);
+
+    }
+
+    else{
+
+        timer=setInterval(run,1000);
+        running=true;
+
+    }
+
+}
+
+function reset(){
+
+    clearInterval(timer);
+
+    running=false;
+
+    h=0;m=0;s=0;
+
+    document.getElementById("time").innerHTML="00:00:00";
+
+}
+
+function run(){
+
+    s++;
+
+    if(s==60){
+        s=0;
+        m++;
+    }
+
+    if(m==60){
+        m=0;
+        h++;
+    }
+
+    let time =
+    String(h).padStart(2,'0')+":"+
+    String(m).padStart(2,'0')+":"+
+    String(s).padStart(2,'0');
+
+    document.getElementById("time").innerHTML=time;
+
+}
+
+function loadImage(event){
+
+    let img=document.getElementById("preview");
+    img.src=URL.createObjectURL(event.target.files[0]);
+
+}
+
+function changeColor(){
+
+    let colors=["red","blue","green","purple","orange"];
+
+    let random=colors[Math.floor(Math.random()*colors.length)];
+
+    document.getElementById("school").style.color=random;
+
+}
+
+</script>
+
+</body>
+</html>
